@@ -1,0 +1,23 @@
+# Obsidian personal workspace & cache (prevents merge conflicts across devices)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/graph.json
+.obsidian/plugins/*/data.json
+.trash/
+
+# Keep .obsidian/app.json tracked for zero-config Markdown link settings!
+
+# Secrets & credentials (safety net against accidental commits)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials.json
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
