@@ -159,14 +159,6 @@ workspace/
 
 ---
 
-## 6. 실전 프로젝트 적용 레퍼런스 (Real-World Showcase)
-
-빈 템플릿이 실제 풀스택 프로젝트에서 어떻게 채워지고 운영되는지 궁금하다면, 본 아키텍처의 프로토타입으로 **멀티 레포 풀스택 + AI RAG 플랫폼(`Spring Boot` + `Nuxt 3` + `PostgreSQL pgvector` + `Redis`)** 5단계 로드맵을 완주한 아래 실전 볼트 사례를 참고하세요.
-
-* 🔗 **실전 적용 쇼케이스**: [bonggyunjo/dev-obsidian-base (`10_Projects/roomora`)](https://github.com/bonggyunjo/dev-obsidian-base)
-
----
-
 ## License
 
 This project is licensed under the [MIT License](./LICENSE). 누구나 자유롭게 Fork 및 복제하여 개인·상용 프로젝트 스타일에 맞게 수정해 사용할 수 있습니다.
