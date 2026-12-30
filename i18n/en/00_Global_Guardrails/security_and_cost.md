@@ -1,24 +1,30 @@
 ---
-description: Secret protection, mandatory <REDACTED> masking in vault logs, and billing/cloud safety brakes.
+description: Security and cost guardrails covering secret hygiene, <REDACTED> vault masking, and paid-resource brakes.
 layer: L0
-related:
-  - ../AGENTS.md
 ---
 
 # Security & Cost Guardrails
 
-Mandatory safety rules protecting both code repositories and public/shared documentation vaults.
+Non-negotiable safeguards across both code repositories and the Obsidian documentation vault to prevent leaks and runaway charges.
 
 ---
 
 ## 1. Secret & Auth Hygiene
-- Never hardcode API keys, DB passwords, JWT secrets, or private keys in source code or Markdown notes. Use `.env` / secret managers and keep only empty keys in `.env.example`.
-- Never trust client-supplied `userId` or `role` fields in headers or request bodies; always resolve identity from verified server-side auth principals.
+- Never hardcode API keys, DB passwords, JWT secrets, or private keys in source code or Markdown docs. Isolate them in `.env` or a secret manager and leave only empty key names in `.env.example`.
+- Never trust client-supplied `userId` or `role` fields from request headers/bodies for authZ; always derive identity from the server-verified session/token principal.
 
 ## 2. Mandatory `<REDACTED>` Masking in Vault Docs
-- Assume this vault may be published as a **Public** GitHub repository.
-- When recording troubleshooting logs (`ERR-nnn`), ADRs (`DEC-nnn`), or benchmarks, **replace all real passwords, raw tokens, API keys, private internal IPs/hosts, and PII with `<REDACTED>` or placeholders (`<DB_HOST>`)**.
+- Always assume this vault may be hosted as a public repository.
+- When logging troubleshooting (`ERR-nnn`), decisions (`DEC-nnn`), or stack traces, replace **real passwords, raw tokens, API keys, private IPs/domains, and PII with `<REDACTED>` or placeholders (`<DB_HOST>`)**.
+- Run `scripts/validate_harness.ps1` (Windows) or `scripts/validate_harness.sh` (macOS/Linux) before committing vault updates to catch leaked secret patterns automatically.
 
-## 3. Cost & Infrastructure Brake
-- Immediately pause and ask for explicit user approval before running bulk paid API scripts (LLMs, embeddings, SMS), retry loops, paid cloud provisioning, or live payment gateway calls.
-- Never place synchronous external network/LLM API calls inside core DB transactions.
+## 3. Cost & Infrastructure Safety Brakes
+- Never autonomously run bulk paid API loops (LLM, embedding, SMS, payment), unbounded retries, cloud resource provisioning, or live payment tests without halting for explicit user approval.
+- Never execute synchronous external network or LLM API calls inside core DB transactions where connection pools can be exhausted.
+
+---
+
+## Related
+- [AGENTS.md](../AGENTS.md)
+- [02_gate2_code_reviewer.md](../30_Agent_Playbooks/02_gate2_code_reviewer.md)
+- [04_session_handoff_sop.md](../30_Agent_Playbooks/04_session_handoff_sop.md)

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Optional Git pre-commit hook sample for obsidian-agent-harness.
+# Install:
+#   cp scripts/pre-commit.sample .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+
+set -euo pipefail
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+if command -v pwsh >/dev/null 2>&1; then
+  pwsh -NoProfile -ExecutionPolicy Bypass -File "$REPO_ROOT/scripts/validate_harness.ps1"
+elif command -v bash >/dev/null 2>&1 && [[ -f "$REPO_ROOT/scripts/validate_harness.sh" ]]; then
+  bash "$REPO_ROOT/scripts/validate_harness.sh"
+else
+  echo "Warning: No supported shell found for validate_harness." >&2
+fi

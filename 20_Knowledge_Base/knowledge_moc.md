@@ -1,13 +1,17 @@
 ---
-description: 여러 프로젝트에서 검증된 재사용 가능 실전 기술 노트 목차 및 승격 규칙.
+description: 여러 프로젝트에서 검증된 재사용 가능 실전 기술 노트 목차, 조회 트리거 및 승격 규칙.
 layer: L0
-related:
-  - ../AGENTS.md
 ---
 
 # Knowledge Base MOC (공통 실전 지식 베이스)
 
 이 공간은 단순 언어 문법이나 공식 문서 요약집이 아니다. 실제 프로젝트를 진행하며 겪은 **트러블슈팅(`ERR-nnn`)이나 의사결정(`DEC-nnn`) 중 다른 프로젝트에서도 그대로 재사용할 수 있는 검증된 기술 원리만 승격(Promote)해 보관**하는 오답노트 저장소다.
+
+---
+
+## 조회 트리거 (When to Read)
+- **설계 전 (Gate 1 이전)**: 신규 아키텍처·트랜잭션·캐시·인증·AI 파이프라인을 설계할 때 아래 인덱스에서 관련 노트가 있는지 먼저 훑는다.
+- **디버깅 중**: 동일 프레임워크/인프라에서 비자명한 오류가 발생했을 때 검색 우선순위에 포함한다.
 
 ---
 
@@ -18,8 +22,21 @@ related:
 
 ---
 
-## 카테고리 예시 (필요 시 하위 폴더 생성)
+## 검증된 노트 인덱스 (Promoted Notes Index)
+
+| 카테고리 | 노트 링크 | 핵심 트리거 (언제 읽는가) |
+| :--- | :--- | :--- |
+| *(아직 승격된 노트 없음)* | — | 실전 `ERR-nnn`/`DEC-nnn` 승격 시 1줄씩 추가 |
+
+### 권장 카테고리 폴더 (필요 시 생성)
 - `Backend/` — 트랜잭션·ORM 영속성·인증/인가·비동기 처리 패턴
 - `Frontend/` — 상태 관리·렌더링 최적화·디자인 시스템 패턴
 - `Data_Infra/` — DB 인덱스·캐시 정합성·컨테이너/네트워크 이슈
 - `AI_Engineering/` — 프롬프트·RAG 파이프라인·외부 LLM 장애 격리 패턴
+
+---
+
+## Related
+- [AGENTS.md](../AGENTS.md)
+- [04_session_handoff_sop.md](../30_Agent_Playbooks/04_session_handoff_sop.md)
+- [knowledge_note_template.md](../90_Templates/knowledge_note_template.md)

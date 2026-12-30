@@ -1,21 +1,28 @@
 ---
-description: L1 document defining system topology, repository boundaries, and runtime stack.
+description: L1 document defining overall system architecture, repository boundaries, and runtime environment.
 layer: L1
-related:
-  - ../00_MOC/project_moc.md
+status: draft
+updated: YYYY-MM-DD
 ---
 
 # System Architecture
 
 ## 1. Overview & Repository Topology
-- **Purpose**: <1-line summary>
-- **Repo Layout**: <Monorepo or `server` / `web` multi-repo paths>
+- **Project Purpose**: <1-line summary>
+- **Repository Layout**: <monorepo or `server` / `web` split paths>
 
 ## 2. Tech Stack
-- **Backend / API**: 
-- **Frontend / Client**: 
-- **Database / Cache**: 
-- **Infra / Runtime**: 
+- **Backend / API**:
+- **Frontend / Client**:
+- **Database / Cache**:
+- **Infra / Runtime**:
 
-## 3. Layer Boundaries & Dependency Rules
-- Define strict call directions and forbidden cross-layer dependencies.
+## 3. Layer Responsibilities & Dependency Rules
+- Define allowed call directions and forbidden cross-layer couplings across presentation, domain, and persistence layers.
+
+---
+
+## Related
+- [project_moc.md](../00_MOC/project_moc.md)
+- [data_schema.md](./data_schema.md)
+- [coding_standards.md](./coding_standards.md)

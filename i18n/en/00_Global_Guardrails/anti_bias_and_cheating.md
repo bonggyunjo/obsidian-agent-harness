@@ -1,26 +1,33 @@
 ---
-description: Global rules blocking confirmation bias, silent assumptions, and test tampering.
+description: Global protocol that eliminates confirmation bias, sycophancy, ambiguous guessing, and test tampering.
 layer: L0
-related:
-  - ../AGENTS.md
-  - ../30_Agent_Playbooks/01_gate1_plan_auditor.md
 ---
 
-# Anti-Bias & Anti-Cheating Protocol
+# Anti-Bias & Verification Integrity Protocol
 
-Prevents agents from tunneling on a flawed approach or weakening verification checks to hide bugs.
+Prevents agents from anchoring on their first idea, rationalizing flawed implementations, or bypassing verification checks to hide bugs.
 
 ---
 
 ## 1. Ask, Don't Guess
-- When critical business policies, permission boundaries, or data lifecycle rules are missing from `L2` specs, **do not guess and code silently**.
-- Present concise options (with a recommended choice) and confirm with the user first.
+- Whenever business rules, authorization boundaries, deletion semantics, or external contracts are missing from `L2` specs and materially change behavior, **do not guess and start coding**.
+- Present concise clarifying questions with recommended options and trade-offs for user confirmation first.
 
-## 2. Confirmation Bias Mitigation
-- For non-trivial architecture, schema, caching, or concurrency decisions, compare at least **2 viable alternatives** (complexity, performance, failure modes) and record the rationale as `DEC-nnn`.
-- Separate authoring from auditing: run [01_gate1_plan_auditor.md](../30_Agent_Playbooks/01_gate1_plan_auditor.md) before coding and [02_gate2_code_reviewer.md](../30_Agent_Playbooks/02_gate2_code_reviewer.md) after coding in `Read-Only` mode.
+## 2. Anti-Bias & Anti-Anchoring (Trade-offs, Pre-Mortem & Blind Audit)
+- **No Strawman Alternatives**: For architecture changes, schema updates, or concurrency/caching strategies, compare **at least 2 realistic alternatives** across complexity, performance, and maintainability, then record the rationale in `DEC-nnn`.
+- **Adversarial Pre-Mortem**: Every non-trivial plan must explicitly identify **at least 2 concrete failure scenarios** (under load, edge inputs, or partial outages) and their mitigations.
+- **Builder-Auditor Separation & Blind Input**:
+  - Major features must pass `Read-Only` audits in [01_gate1_plan_auditor.md](../30_Agent_Playbooks/01_gate1_plan_auditor.md) and [02_gate2_code_reviewer.md](../30_Agent_Playbooks/02_gate2_code_reviewer.md) run in a **separate subagent or fresh session**.
+  - Exclude the builder's conversational justifications from auditor inputs; supply only **`L1 rules + L2 spec (REQ/AC) + plan_*.md (or git diff) + raw command outputs`**.
 
 ## 3. Zero Tolerance for Test Tampering
-- **Never Fake Green Tests**: When a test fails due to a bug, never use `@Disabled`, `.skip`, weakened assertions, or hardcoded return values to force a pass.
-- **No Silent Exception Swallowing**: Never hide failures behind empty `catch {}` blocks or unverified fallbacks.
-- **Verified Execution Only**: Never claim tests or builds passed without actually running them and observing `Exit Code 0`.
+- **No Fake Green Builds**: Never hide failing tests using `@Disabled`, `@Ignore`, `.skip`, `xit`, weakened assertions, or hardcoded dummy return values.
+- **No Silent Exception Swallowing**: Never mask root causes with empty `catch {}` blocks or unexamined fallbacks.
+- **Verified Execution & Unknowns Transparency**: Never report builds or tests as passing without executing them and observing `Exit Code 0`, and always list unverified gaps explicitly under **`Unknowns / Residual Risks`**.
+
+---
+
+## Related
+- [AGENTS.md](../AGENTS.md)
+- [01_gate1_plan_auditor.md](../30_Agent_Playbooks/01_gate1_plan_auditor.md)
+- [02_gate2_code_reviewer.md](../30_Agent_Playbooks/02_gate2_code_reviewer.md)

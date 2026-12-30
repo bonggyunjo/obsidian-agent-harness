@@ -1,0 +1,32 @@
+{
+  "collapse-filter": false,
+  "search": "-path:i18n -path:90_Templates -path:scripts",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:AGENTS.md",
+      "color": { "a": 1, "rgb": 14701138 }
+    },
+    {
+      "query": "path:00_Global_Guardrails",
+      "color": { "a": 1, "rgb": 15418782 }
+    },
+    {
+      "query": "path:30_Agent_Playbooks",
+      "color": { "a": 1, "rgb": 10895582 }
+    },
+    {
+      "query": "path:20_Knowledge_Base",
+      "color": { "a": 1, "rgb": 15056445 }
+    },
+    {
+      "query": "path:10_Projects",
+      "color": { "a": 1, "rgb": 4565854 }
+    }
+  ],
+  "showArrow": true
+}
