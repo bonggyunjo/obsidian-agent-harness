@@ -1,15 +1,22 @@
 ---
-description: <1-line trigger condition describing when to consult this technical note>
+description: <1-line trigger describing when agents should consult this technical note>
 layer: L2
+status: draft
+updated: YYYY-MM-DD
 ---
 
 # <Technical Principle / Pattern Title>
 
 ## 1. When It Happens
-- Describe the scenario or framework operation where developers/agents hit this pitfall.
+- Describe the environment, framework behavior, or scenario where developers/agents repeatedly hit this pitfall.
 
-## 2. Root Cause
-- Explain the underlying runtime, ORM, database, or protocol mechanism.
+## 2. Root Cause (Why It Happens)
+- Explain the underlying framework, DB, or network mechanism causing the issue.
 
-## 3. Verified Solution Pattern
-- Provide the reusable configuration or code pattern (strictly mask secrets as `<REDACTED>`).
+## 3. Standard Solution
+- Document the reusable configuration, architecture, or code pattern concisely (strict `<REDACTED>` masking).
+
+---
+
+## Related
+- [knowledge_moc.md](../20_Knowledge_Base/knowledge_moc.md)

@@ -4,5 +4,10 @@
   "attachmentFolderPath": "./assets",
   "alwaysUpdateLinks": true,
   "showUnsupportedFiles": false,
-  "strictLineBreaks": false
+  "strictLineBreaks": false,
+  "userIgnoreFilters": [
+    "i18n/",
+    "90_Templates/",
+    "scripts/"
+  ]
 }
